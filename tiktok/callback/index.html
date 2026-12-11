@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>TikTok 授權完成</title><link rel="stylesheet" href="../../style.css"></head><body><main>
+<h1 id="t">TikTok 授權</h1>
+<p id="msg"></p><code id="code"></code>
+<p class="muted">這組代碼幾分鐘內有效，只給小晴，不要貼到其他地方。</p>
+<script>
+const p=new URLSearchParams(location.search);
+const code=p.get('code'),err=p.get('error');
+const msg=document.getElementById('msg'),box=document.getElementById('code');
+if(code){document.getElementById('t').textContent='授權成功';msg.textContent='把下面整串代碼複製給小晴：';box.textContent=code;}
+else{document.getElementById('t').textContent='沒有拿到授權';msg.textContent=err?('TikTok 回覆：'+err+' '+(p.get('error_description')||'')):'這頁是 TikTok 授權完成後的回跳頁。';box.style.display='none';}
+</script>
+</main></body></html>
