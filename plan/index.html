@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿豪｜智慧家庭線上規劃</title>
+<link rel="icon" href="data:,">
+<meta property="og:title" content="阿豪｜智慧家庭線上規劃">
+<meta property="og:image" content="https://guanton0703.github.io/hao-smarthome/plan/home.jpg">
+<meta name="description" content="裝修封牆前，線上幫你把智慧家電規劃好：設備清單、預算、給水電師傅的注意事項。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#e6ece9;--paper:#f8faf9;--ink:#17343b;--soft:#4b656b;--lamp:#f5b82e;--water:#2b7f9e;--line:#b9c8c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.75 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.5vw,2.55rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.05rem)}
+h3{font-size:1.1rem;font-weight:900;margin:0}
+p{margin:0;max-width:36em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;padding-block:56px 72px}
+.night{background:#10262d;color:#fff}
+.hero p{margin-top:20px}
+.price{font-weight:900;font-size:1.35rem}
+.btn{display:inline-block;margin-top:24px;padding:13px 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border-radius:4px}
+.btn:hover{background:#0f262c}
+.who{font-weight:500;margin:0 0 18px}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.scenes button{font:500 1rem/1 inherit;font-family:inherit;padding:13px 18px;border:2px solid #6d8a91;background:none;color:#fff;border-radius:4px;cursor:pointer}
+.scenes button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.home3d{position:relative;aspect-ratio:5/4;cursor:grab;touch-action:pan-y}
+.home3d:active{cursor:grabbing}
+.home3d img,.home3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+.home3d canvas{animation:appear 1.2s both}
+.home3d.ready img{display:none}
+@keyframes appear{from{opacity:0}}
+.say{min-height:3.5em;margin-top:12px!important;font-weight:500}
+.sheet{background:var(--paper);padding-block:72px}
+.get{display:grid;grid-template-columns:4fr 7fr;gap:48px;margin-top:0}
+.get>div>p{margin-top:16px}
+.list{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.list li{padding:20px 0;border-bottom:1px solid var(--line)}
+.list p{color:var(--soft);margin-top:4px}
+.real{padding-block:72px}
+.real p{margin-top:14px}
+.chart{display:block;width:100%;height:auto;margin-top:28px}
+.chart text{font-size:15px;fill:var(--soft)}
+.note{color:var(--soft);font-size:.92rem}
+.night .note{color:#a9bdc1;margin-top:8px}
+.steps{margin:28px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-size:2.2rem;line-height:1.2;color:var(--water)}
+.steps p{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+td{padding:15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:900;padding-left:20px}
+td span{display:block;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:72px}
+.no{margin:20px 0 0;padding-left:1.2em}
+.no li{margin-bottom:8px}
+.end{background:var(--ink);color:#fff;padding-block:64px}
+.end p{margin-top:14px}
+.night .btn,.end .btn{background:var(--lamp);color:var(--ink)}
+.night .btn:hover,.end .btn:hover{background:#ffca52}
+@media(max-width:820px){
+ .hero,.get,.two{grid-template-columns:1fr;gap:36px}
+ .hero{padding-block:36px 52px}
+ .steps{grid-template-columns:1fr;gap:22px}
+ .sheet,.real,.two{padding-block:52px}
+ .chart text{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.home3d canvas{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="night"><div class="wrap hero">
+ <div>
+  <p class="who" style="margin-top:0">阿豪，智慧家庭線上規劃</p>
+  <h1>裝修封牆前，<br>先把智慧家電想清楚</h1>
+  <p>我線上看你的平面圖，幫你列好該買什麼、大概花多少，還有要跟水電師傅交代的事。你不用懂技術。</p>
+  <p class="price">規劃單一份 1,500 元</p>
+  <a class="btn" href="#ask">問問看我家適不適合</a>
+ </div>
+ <div>
+  <div class="scenes" role="group" aria-label="切換平面圖情境">
+   <button type="button" data-s="wall" aria-pressed="true">封牆前</button>
+   <button type="button" data-s="home" aria-pressed="false">回家</button>
+   <button type="button" data-s="sleep" aria-pressed="false">睡前</button>
+   <button type="button" data-s="out" aria-pressed="false">出門</button>
+  </div>
+  <div id="home3d" class="home3d" role="img" aria-label="我家的 3D 模型，慢慢旋轉，燈光會隨情境改變"><img src="home.jpg" alt="" width="1200" height="960"></div>
+  <p class="say" id="say"></p>
+  <p class="note">這是我家的 3D 模型，燈光是模擬的，不會動到家裡的設備。可以左右拖著看。</p>
+ </div>
+</div></section>
+
+<section class="sheet"><div class="wrap get">
+ <div><h2>你會拿到一份規劃單</h2><p>先視訊 40 分鐘，聊你家的格局和生活習慣，之後我整理成一份文件給你。你可以自己照著買，也可以直接轉給水電師傅或設計師。</p></div>
+ <ul class="list">
+  <li><h3>設備清單和預算</h3><p>每個空間要裝什麼、大概多少錢，哪些現在要買，哪些住進去再說。</p></li>
+  <li><h3>給水電師傅的注意事項</h3><p>開關盒要不要拉中性線、窗簾旁要不要留電源、網路和 Wi-Fi 放哪裡。</p></li>
+  <li><h3>三到五個適合你家的自動化</h3><p>例如睡前燈慢慢變暗、出門一次全關，用白話寫清楚什麼時候會動。</p></li>
+  <li><h3>壞掉時怎麼辦</h3><p>網路斷了、感應器沒電了，燈還是要能用手開。每一項都會寫備案。</p></li>
+ </ul>
+</div></section>
+
+<section class="wrap real">
+ <h2>我自己家就是這樣用</h2>
+ <p>這是我家除濕機某一晚的真實紀錄。濕度太高它就自己開，降下來就自己關，一個晚上開了 22 次，我完全不用管。</p>
+ <svg class="chart" id="chart" viewBox="0 0 1000 300" role="img" aria-label="晚上九點到早上六點的濕度變化，除濕機自動開啟 22 次"></svg>
+ <p class="note">2026 年 12 月 16 日晚上到隔天早上。藍色是除濕機正在運轉。</p>
+</section>
+
+<section class="sheet"><div class="wrap">
+ <h2>怎麼進行</h2>
+ <ol class="steps">
+  <li><h3>傳平面圖給我</h3><p>手拍的也可以。再告訴我你用 iPhone 還是 Android，家裡已經有哪些家電。</p></li>
+  <li><h3>視訊 40 分鐘</h3><p>聊你每天在家怎麼過，哪些事最煩。不適合裝的，我會直接跟你說。</p></li>
+  <li><h3>收到規劃單</h3><p>看完有不懂的地方可以再問我。</p></li>
+ </ol>
+</div></section>
+
+<section class="wrap two">
+ <div><h2>已經住進去了也可以</h2>
+  <table><tbody>
+   <tr><td>線上諮詢 30 分鐘<span>先聊聊可不可行、從哪裡開始</span></td><td>500 元起</td></tr>
+   <tr><td>設定一個自動化<span>例如出門一鍵全關，設好後一起測試</span></td><td>1,500 元起</td></tr>
+   <tr><td>入門整合<span>把現有設備接在一起，加上三到五個自動化</span></td><td>4,000 元起</td></tr>
+  </tbody></table></div>
+ <div><h2>我不做的事</h2>
+  <ul class="no"><li>不到府施工。配線請找合格的水電師傅。</li><li>不賣設備，所以不會推你買用不到的東西。</li><li>不跟你要密碼，需要登入時由你自己輸入。</li><li>不碰瓦斯和門鎖的自動控制。</li></ul></div>
+</section>
+
+<section class="end" id="ask"><div class="wrap">
+ <h2>你家最想先解決哪件麻煩事？</h2>
+ <p>我是阿豪，在製造業現場處理異常 13 年，習慣先想好東西壞掉時怎麼辦。下班後把自己家改成會自己動的家，也拍成短影片分享。</p>
+ <p>如果你是從 PRO360 來的，直接在那邊回我就可以。</p>
+ <a class="btn" href="https://www.instagram.com/hao.smarthome/" rel="noopener">到 Instagram 私訊阿豪</a>
+</div></section>
+</main>
+<script src="three.min.js"></script>
+<script src="home3d.js"></script>
+<script>
+const SAY={wall:'封牆前先確認四個位置：1 開關的中性線、2 窗簾電源、3 浴室感應器電源、4 Wi-Fi 放哪裡。封起來之後很難補。',home:'回到家，門一開，客廳的燈沒亮就自己亮。',sleep:'晚上八點半開始，燈花一個小時慢慢變黃、變暗。',out:'兩個人都出門五分鐘後，除濕機和新風機自己關，不用回頭檢查。'};
+const say=document.getElementById('say'),btns=[...document.querySelectorAll('[data-s]')];
+function show(s){say.textContent=SAY[s];btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));window.home3d?.show(s);}
+let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?0:setInterval(()=>{if(document.hidden)return;const i=btns.findIndex(b=>b.getAttribute('aria-pressed')==='true');show(btns[(i+1)%btns.length].dataset.s);},11000);
+btns.forEach(b=>b.onclick=()=>{clearInterval(auto);say.setAttribute('aria-live','polite');show(b.dataset.s);});show('wall');
+const D=[[0,75,1],[1,74,1],[2,73,1],[3,72,1],[4,71,1],[5,70,1],[7,69,1],[8,68,1],[10,67,1],[10,67,0],[11,67,0],[12,68,0],[13,69,0],[14,70,0],[14,71,0],[15,72,0],[15,73,0],[16,74,0],[17,75,0],[17,76,0],[18,77,0],[19,77,1],[19,78,1],[19,78,1],[21,77,1],[21,76,1],[22,75,1],[22,74,1],[23,73,1],[23,72,1],[24,71,1],[25,70,1],[26,69,1],[27,68,1],[30,67,1],[30,67,0],[30,67,0],[31,68,0],[32,69,0],[33,70,0],[33,71,0],[34,72,0],[35,73,0],[35,74,0],[36,75,0],[37,76,0],[39,77,0],[40,78,0],[41,79,0],[43,80,0],[45,81,0],[48,82,0],[48,81,0],[49,80,0],[49,80,1],[49,80,1],[49,76,1],[50,77,1],[50,76,1],[51,75,1],[51,74,1],[52,73,1],[52,72,1],[52,71,1],[53,70,1],[53,69,1],[54,68,1],[54,67,1],[54,67,0],[54,67,0],[55,66,0],[55,65,0],[57,66,0],[58,67,0],[60,68,0],[60,69,0],[61,71,0],[61,73,0],[62,75,0],[62,76,0],[62,77,0],[63,78,0],[63,79,0],[64,80,0],[65,81,0],[65,82,0],[66,83,0],[67,84,0],[68,85,0],[70,85,1],[70,86,1],[70,86,1],[72,85,1],[72,84,1],[72,83,1],[73,82,1],[74,81,1],[74,80,1],[75,79,1],[76,78,1],[77,77,1],[78,76,1],[79,75,1],[80,74,1],[80,73,1],[81,72,1],[81,70,1],[82,69,1],[82,68,1],[83,67,1],[83,67,0],[83,67,0],[85,68,0],[85,69,0],[86,68,0],[87,67,0],[88,68,0],[88,67,0],[89,68,0],[89,70,0],[90,72,0],[91,73,0],[92,74,0],[95,75,0],[96,76,0],[98,77,0],[102,78,0],[105,79,0],[105,78,0],[111,77,0],[117,76,0],[127,77,0],[128,78,0],[129,79,0],[130,79,1],[130,79,1],[130,77,1],[131,76,1],[131,75,1],[132,74,1],[132,73,1],[133,72,1],[134,71,1],[135,70,1],[135,69,1],[136,68,1],[137,67,1],[137,67,0],[137,67,0],[140,68,0],[140,69,0],[141,70,0],[141,71,0],[142,72,0],[142,73,0],[143,74,0],[144,75,0],[145,76,0],[146,77,0],[147,78,0],[149,79,0],[150,79,1],[150,79,1],[151,78,1],[152,77,1],[152,76,1],[153,75,1],[153,74,1],[154,73,1],[154,72,1],[155,71,1],[155,70,1],[155,69,1],[156,68,1],[157,67,1],[157,67,0],[157,67,0],[159,68,0],[160,69,0],[160,70,0],[161,71,0],[161,72,0],[162,73,0],[163,74,0],[164,75,0],[165,76,0],[165,77,0],[167,78,0],[168,79,0],[170,79,1],[170,80,1],[170,80,1],[171,79,1],[172,78,1],[172,76,1],[173,75,1],[173,74,1],[174,73,1],[174,72,1],[175,71,1],[175,70,1],[176,69,1],[177,68,1],[177,67,1],[177,67,0],[178,67,0],[178,66,0],[179,67,0],[180,68,0],[180,69,0],[181,70,0],[182,71,0],[182,72,0],[183,73,0],[184,74,0],[185,75,0],[185,76,0],[187,77,0],[188,78,0],[189,79,0],[190,79,1],[190,79,1],[192,78,1],[192,77,1],[192,76,1],[193,75,1],[193,74,1],[194,73,1],[194,72,1],[195,71,1],[195,70,1],[196,69,1],[196,68,1],[197,67,1],[197,67,0],[198,67,0],[198,66,0],[200,67,0],[200,68,0],[201,69,0],[202,70,0],[202,71,0],[202,72,0],[203,73,0],[204,74,0],[205,75,0],[206,76,0],[207,77,0],[208,78,0],[210,79,0],[212,80,0],[220,80,1],[220,80,1],[221,79,1],[222,78,1],[222,77,1],[222,76,1],[223,75,1],[224,74,1],[224,73,1],[225,72,1],[225,71,1],[225,70,1],[227,69,1],[227,68,1],[228,67,1],[228,67,0],[228,67,0],[229,66,0],[230,67,0],[230,68,0],[231,69,0],[232,70,0],[232,71,0],[233,72,0],[233,73,0],[234,74,0],[235,75,0],[236,76,0],[237,77,0],[237,78,0],[240,79,0],[241,80,0],[250,80,1],[250,80,1],[250,79,1],[251,78,1],[252,77,1],[252,76,1],[253,75,1],[253,74,1],[254,73,1],[254,72,1],[255,71,1],[255,70,1],[256,69,1],[257,68,1],[257,67,1],[257,67,0],[258,67,0],[259,66,0],[259,67,0],[260,68,0],[260,69,0],[261,70,0],[262,71,0],[262,72,0],[263,73,0],[264,74,0],[265,75,0],[265,76,0],[266,77,0],[267,78,0],[269,79,0],[270,79,1],[270,79,1],[270,80,1],[271,79,1],[272,78,1],[272,77,1],[272,76,1],[273,75,1],[273,74,1],[274,73,1],[274,72,1],[275,71,1],[275,70,1],[275,69,1],[276,68,1],[277,67,1],[277,67,0],[277,67,0],[278,66,0],[279,67,0],[280,68,0],[280,69,0],[281,70,0],[281,71,0],[282,72,0],[282,73,0],[283,74,0],[284,75,0],[285,76,0],[286,77,0],[287,78,0],[289,79,0],[290,79,1],[290,79,1],[292,78,1],[292,77,1],[292,75,1],[293,74,1],[294,73,1],[294,72,1],[295,71,1],[295,70,1],[295,69,1],[296,68,1],[297,67,1],[297,67,0],[298,67,0],[298,66,0],[300,67,0],[300,68,0],[301,69,0],[301,70,0],[302,71,0],[302,72,0],[303,73,0],[304,74,0],[305,75,0],[306,76,0],[307,77,0],[308,78,0],[310,79,0],[312,80,0],[320,80,1],[320,80,1],[321,79,1],[322,78,1],[322,76,1],[323,75,1],[324,73,1],[325,72,1],[325,71,1],[325,70,1],[326,69,1],[327,68,1],[327,67,1],[327,67,0],[328,67,0],[329,66,0],[329,67,0],[330,68,0],[330,69,0],[331,70,0],[332,71,0],[332,72,0],[333,73,0],[334,74,0],[335,75,0],[335,76,0],[336,77,0],[337,78,0],[339,79,0],[340,79,1],[340,79,1],[341,78,1],[342,77,1],[342,76,1],[343,75,1],[343,74,1],[344,72,1],[345,71,1],[345,70,1],[345,69,1],[346,68,1],[347,67,1],[347,67,0],[347,67,0],[348,66,0],[348,67,0],[349,68,0],[350,69,0],[350,70,0],[351,71,0],[352,72,0],[352,73,0],[353,74,0],[354,75,0],[355,76,0],[356,77,0],[357,78,0],[359,79,0],[360,79,1],[360,79,1],[361,78,1],[362,77,1],[362,75,1],[363,74,1],[364,72,1],[365,71,1],[365,70,1],[365,69,1],[366,68,1],[367,67,1],[367,67,0],[367,67,0],[368,66,0],[369,67,0],[370,68,0],[370,69,0],[371,70,0],[372,71,0],[372,72,0],[373,73,0],[374,74,0],[374,75,0],[375,76,0],[377,77,0],[378,78,0],[379,79,0],[380,79,1],[380,79,1],[381,78,1],[382,77,1],[382,75,1],[383,73,1],[384,72,1],[385,71,1],[385,70,1],[385,69,1],[386,68,1],[387,67,1],[387,67,0],[387,67,0],[389,68,0],[390,69,0],[390,70,0],[391,71,0],[392,72,0],[392,73,0],[393,74,0],[394,75,0],[395,76,0],[396,77,0],[398,78,0],[399,79,0],[400,79,1],[400,79,1],[401,78,1],[402,77,1],[402,76,1],[403,75,1],[403,74,1],[404,73,1],[404,72,1],[405,71,1],[405,70,1],[405,69,1],[406,68,1],[407,67,1],[407,67,0],[407,67,0],[407,66,0],[408,67,0],[409,68,0],[410,69,0],[410,70,0],[411,71,0],[412,72,0],[412,73,0],[413,74,0],[414,75,0],[415,76,0],[415,77,0],[417,78,0],[418,79,0],[420,79,1],[420,79,1],[420,80,1],[421,79,1],[421,78,1],[422,77,1],[422,76,1],[423,75,1],[423,74,1],[424,72,1],[424,71,1],[425,70,1],[425,69,1],[426,68,1],[427,67,1],[427,67,0],[427,67,0],[428,66,0],[429,67,0],[430,68,0],[430,69,0],[431,70,0],[431,71,0],[432,72,0],[432,73,0],[433,74,0],[434,75,0],[435,76,0],[436,77,0],[437,78,0],[439,79,0],[440,79,1],[440,79,1],[441,78,1],[442,77,1],[442,76,1],[443,75,1],[443,74,1],[444,73,1],[444,71,1],[445,70,1],[445,69,1],[446,68,1],[447,67,1],[447,67,0],[447,67,0],[448,66,0],[448,67,0],[449,68,0],[450,69,0],[450,70,0],[451,71,0],[452,72,0],[452,73,0],[453,74,0],[454,75,0],[455,76,0],[455,77,0],[457,78,0],[459,79,0],[460,79,1],[460,79,1],[461,78,1],[462,76,1],[462,75,1],[463,74,1],[463,73,1],[464,72,1],[464,71,1],[465,70,1],[465,69,1],[466,68,1],[467,67,1],[467,67,0],[467,67,0],[468,66,0],[469,67,0],[470,68,0],[470,69,0],[471,70,0],[472,71,0],[472,72,0],[473,73,0],[474,74,0],[475,75,0],[475,76,0],[477,77,0],[478,78,0],[479,79,0],[480,79,1],[480,79,1],[481,78,1],[482,77,1],[482,76,1],[483,75,1],[483,74,1],[484,73,1],[484,71,1],[485,70,1],[485,69,1],[486,68,1],[487,67,1],[487,67,0],[487,67,0],[488,66,0],[489,67,0],[490,68,0],[490,69,0],[491,70,0],[491,71,0],[492,72,0],[492,73,0],[493,74,0],[494,75,0],[495,76,0],[496,77,0],[497,78,0],[499,79,0],[500,79,1],[500,79,1],[501,78,1],[502,77,1],[502,76,1],[503,75,1],[503,74,1],[504,72,1],[504,71,1],[505,70,1],[505,69,1],[506,68,1],[507,67,1],[507,67,0],[508,67,0],[508,66,0],[510,67,0],[510,68,0],[511,69,0],[511,70,0],[512,71,0],[513,72,0],[513,73,0],[514,74,0],[515,75,0],[516,76,0],[517,77,0],[519,78,0],[520,79,0],[523,80,0],[530,80,1],[530,80,1],[531,79,1],[532,78,1],[532,76,1],[533,74,1],[534,73,1],[534,72,1],[535,71,1],[535,70,1],[536,69,1],[537,68,1],[537,67,1],[537,67,0],[538,67,0],[538,66,0]];
+const X=m=>50+m/540*940,Y=h=>250-(h-64)/(88-64)*220;let o='';
+for(const h of [68,78])o+=`<path d="M50 ${Y(h)}H990" stroke="#b9c8c5" stroke-width="1.5"/><text x="0" y="${Y(h)+5}">${h}%</text>`;
+for(let i=0;i<D.length-1;i++)if(D[i][2]){let j=i;while(j<D.length-1&&D[j][2])j++;o+=`<rect x="${X(D[i][0])}" y="30" width="${X(D[j][0])-X(D[i][0])}" height="220" fill="#2b7f9e" opacity=".22"/>`;i=j}
+o+=`<path d="M${D.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#17343b" stroke-width="3" stroke-linejoin="round"/>`;
+[['晚上 9 點',0,'start'],['半夜 1 點半',270,'middle'],['早上 6 點',540,'end']].forEach(t=>o+=`<text x="${X(t[1])}" y="285" text-anchor="${t[2]}">${t[0]}</text>`);
+document.getElementById('chart').innerHTML=o;
+</script>
+</body></html>
