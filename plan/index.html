@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阿豪｜智慧家庭線上規劃</title>
+<title>阿豪｜報表變一鍵・智慧家庭規劃</title>
 <link rel="icon" href="data:,">
-<meta property="og:title" content="阿豪｜智慧家庭線上規劃">
-<meta property="og:image" content="https://guanton0703.github.io/hao-smarthome/plan/home.jpg">
-<meta name="description" content="裝修封牆前，線上幫你把智慧家電規劃好：設備清單、預算、給水電師傅的注意事項。">
+<meta property="og:title" content="阿豪｜報表變一鍵・智慧家庭規劃">
+<meta property="og:image" content="https://guanton0703.github.io/hao-smarthome/plan/report.jpg">
+<meta name="description" content="把每天手做的報表變成一鍵，缺漏和異常自動標出來。也做智慧家庭線上規劃。">
+<script>{const v=()=>/^#about/.test(location.hash)?"about":/^#home/.test(location.hash)||(!location.hash&&/(^|\.)pro360\.com\.tw$/.test((()=>{try{return new URL(document.referrer).hostname}catch{return""}})()))?"home":"report";document.documentElement.dataset.view=v();window.pickView=v}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap" rel="stylesheet">
@@ -17,6 +18,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.75 "Noto Sans TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nb{display:inline-block}[hidden]{display:none!important}
 h1,h2{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.9rem,3.5vw,2.55rem);letter-spacing:-.01em}
 h2{font-size:clamp(1.5rem,3vw,2.05rem)}
@@ -27,6 +29,40 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;padding-block:56px 72px}
 .night{background:#10262d;color:#fff}
 .hero p{margin-top:20px}
+[data-view=report] #home,[data-view=report] #about,[data-view=home] #report,[data-view=home] #about,[data-view=about] #report,[data-view=about] #home{display:none}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:20px}
+.top b{font-weight:900;margin-right:auto}
+.top a{padding:8px 0;text-decoration:none;color:#c3d2d5;border-bottom:3px solid transparent}
+.top a:hover{color:#fff}
+[data-view=report] .top [href="#report"],[data-view=home] .top [href="#home"],[data-view=about] .top [href="#about"]{color:#fff;font-weight:500;border-color:var(--lamp)}
+.demo{background:var(--paper);color:var(--ink);border-radius:4px;padding:24px 26px 26px;min-height:530px;display:flex;flex-direction:column}
+.demo h2{font-size:1.15rem}
+.demo .btn{align-self:flex-start;border:0;font:500 1rem/1.75 "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer;margin-top:auto}
+.night .demo .note{color:var(--soft);margin:4px 0 0}
+.log{margin:12px 0 20px;font-size:.95rem}
+.log th{text-align:left;font-weight:500;color:var(--soft);padding:6px 8px 6px 0;border-bottom:2px solid var(--ink)}
+.log td,.log td:last-child{padding:4px 8px 4px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line);vertical-align:middle}
+.log input{width:4.2em;font:inherit;color:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.log .miss{border:2px solid #b4480f}
+.out{display:none}
+.done .raw{display:none}.done .out{display:flex;flex-direction:column;flex:1}
+.raw{display:flex;flex-direction:column;flex:1}
+.sum{display:flex;flex-wrap:wrap;gap:6px 32px;margin:14px 0 6px}
+.sum div{color:var(--soft);font-size:.95rem}
+.sum b{display:block;font-size:1.75rem;line-height:1.3;font-weight:900;color:var(--ink)}
+.bars{list-style:none;margin:14px 0 0;padding:0}
+.bars li{display:grid;grid-template-columns:4.2em 1fr 4em;gap:12px;align-items:center;padding:5px 0}
+.bars i{display:block;height:18px;background:var(--water);min-width:2px}
+.bars .hot i{background:#b4480f}
+.bars b{text-align:right}.bars .hot b{color:#b4480f}
+.todo{margin:16px 0 22px;padding:14px 0 0;border-top:2px solid var(--ink);list-style:none}
+.todo li{margin-bottom:8px}
+.fit{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:2px solid var(--ink)}
+.fit li{padding:18px 0;border-bottom:1px solid var(--line)}
+.fit p{color:var(--soft);margin-top:4px}
+.proof{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center;margin-top:64px}
+.proof .bars li{grid-template-columns:7em 1fr 4em}
+.proof .bars i{height:30px}
 .price{font-weight:900;font-size:1.35rem}
 .btn{display:inline-block;margin-top:24px;padding:13px 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border-radius:4px}
 .btn:hover{background:#0f262c}
@@ -71,22 +107,129 @@ td span{display:block;color:var(--soft)}
 @media(max-width:820px){
  .hero,.get,.two{grid-template-columns:1fr;gap:36px}
  .hero{padding-block:36px 52px}
+ .proof,.fit{grid-template-columns:1fr;gap:28px}.fit{gap:0}.proof{margin-top:44px}
+ .demo{padding:20px 16px 22px;min-height:0}.log{font-size:.88rem}.log input{width:3.6em}
  .steps{grid-template-columns:1fr;gap:22px}
  .sheet,.real,.two{padding-block:52px}
  .chart text{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.home3d canvas{animation:none}}
+
+/* ?????????????????? */
+:root{--wall:#e7ece9;--paper:#fbfcfa;--ink:#17343b;--soft:#4b6266;--lamp:#f5b82e;--water:#286f83;--line:#b8c5c1}
+body{font-size:16px;line-height:1.8;letter-spacing:.01em}.wrap{max-width:1120px;padding-inline:clamp(20px,4vw,40px)}
+h1{font-size:clamp(2.15rem,5vw,3.65rem);line-height:1.18;letter-spacing:-.045em}h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.025em}h3{font-size:1.05rem;line-height:1.5}
+.top{min-height:64px;padding-top:0;gap:8px 32px}.top a{min-height:44px;display:inline-flex;align-items:center;border-bottom-width:2px}
+.hero{gap:clamp(28px,6vw,72px);padding-block:clamp(40px,7vw,80px)}.hero p{margin-top:16px}
+.demo{border:1px solid #d7dfdb;border-radius:2px;padding:clamp(20px,3vw,32px);min-height:510px}.btn{min-height:48px;padding:12px 22px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center}.demo .btn{min-height:48px}
+.log{font-size:.9rem;border-collapse:collapse}.log th{padding-block:8px}.log td{padding-block:6px}.log input{min-height:40px}
+.fit{gap:0 56px}.fit li{padding-block:20px}.sheet,.real,.two,.end{padding-block:clamp(56px,8vw,88px)}.list li{padding-block:22px}.steps{gap:32px}.steps li{border-top:1px solid var(--line);padding-top:16px}table{margin-top:20px}td{padding-block:16px}td:last-child{padding-left:12px}
+.about{min-height:calc(100vh - 64px);padding-block:clamp(64px,12vw,132px);background:var(--paper)}.about-head{max-width:760px;border-left:4px solid var(--lamp);padding-left:clamp(20px,4vw,40px)}.about-kicker{font-size:.88rem;letter-spacing:.12em;font-weight:500;color:var(--soft);margin-bottom:12px}.about h1{margin-bottom:16px}.about-sub{font-size:1.15rem;font-weight:500;color:var(--soft)}.about-copy{margin-top:32px;max-width:42em}.about-copy p+p{margin-top:12px}.about-links{margin-top:56px;max-width:760px}.about-links h2{font-size:1.25rem;margin-bottom:16px}
+.about-link{display:flex;align-items:center;justify-content:space-between;gap:20px;text-decoration:none;border:1px solid var(--line);padding:20px 24px;min-height:76px;margin-top:12px;background:#fff}.about-link strong{font-size:1.05rem}.about-link span{color:var(--soft)}.about-link:hover{border-color:var(--ink);background:#f2f6f3}.about-link.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-height:96px}.about-link.primary span{color:#d3dfdc}.about-link.primary:hover{background:#24474d}
+@media(max-width:820px){.hero{padding-block:40px 56px;gap:32px}.proof{grid-template-columns:1fr;gap:24px}.demo{min-height:0}.about{padding-block:64px}.about-links{margin-top:40px}}
+@media(max-width:420px){.wrap{padding-inline:20px}.top{gap:0 20px}.top b{width:100%;padding-top:12px}.top a{font-size:.92rem}.log{font-size:.76rem;table-layout:fixed;width:100%}.log th,.log td{padding-right:3px;overflow-wrap:anywhere}.log th:nth-child(1){width:18%}.log th:nth-child(2){width:20%}.log th:nth-child(3),.log th:nth-child(4){width:17%}.log th:nth-child(5){width:28%}.log input{width:3.1em;padding-inline:3px}.bars li{grid-template-columns:3.6em minmax(30px,1fr) 3.6em;gap:8px}.about-link{padding:16px;gap:12px}td:last-child{white-space:normal}}
+
 </style>
 </head>
 <body>
 <main>
+<div class="night"><nav class="wrap top" aria-label="服務"><b>阿豪</b><a href="#report">報表變一鍵</a><a href="#home">智慧家庭規劃</a><a href="#about">關於阿豪</a></nav></div>
+
+<div id="report">
 <section class="night"><div class="wrap hero">
  <div>
-  <p class="who" style="margin-top:0">阿豪，智慧家庭線上規劃</p>
+  <h1>每天手做的報表，<br>按一下就好</h1>
+  <p>你把現在的做法講給我聽，我幫你做成一個按鈕。加總、不良率、漏填的格子，它會自己算好、自己標出來。</p>
+  <p class="price">一份報表 <span data-price="report">8,000 元起</span></p>
+  <a class="btn" href="#report-ask">問問看我的表能不能做</a>
+ </div>
+ <div class="demo" id="demo">
+  <div class="raw">
+   <h2>現場抄回來的紀錄</h2>
+   <p class="note">這是我編的假資料。數字可以改，改完再按一次。</p>
+   <table class="log"><thead><tr><th scope="col">時間</th><th scope="col">機台</th><th scope="col">產量</th><th scope="col">不良</th><th scope="col">原因</th></tr></thead><tbody id="rows">
+    <tr><td>08:00</td><td>1號機</td><td>120</td><td>2</td><td>毛邊</td></tr>
+    <tr><td>08:00</td><td>2號機</td><td>110</td><td>4</td><td>刮傷</td></tr>
+    <tr><td>10:00</td><td>機1</td><td>118</td><td>3</td><td>毛邊</td></tr>
+    <tr><td>10:00</td><td>2號</td><td>96</td><td>12</td><td>尺寸不合</td></tr>
+    <tr><td>13:00</td><td>1號機</td><td>122</td><td>1</td><td>毛邊</td></tr>
+    <tr><td>13:00</td><td>3 號機</td><td>105</td><td>3</td><td>刮傷</td></tr>
+    <tr><td>15:00</td><td>2號機</td><td>90</td><td>14</td><td>尺寸不合</td></tr>
+    <tr><td>15:00</td><td>3號機</td><td></td><td>2</td><td>刮傷</td></tr>
+   </tbody></table>
+   <button type="button" class="btn" id="make">產出今天的日報</button>
+  </div>
+  <div class="out">
+   <h2 id="outT" tabindex="-1">今天的生產日報</h2>
+   <p class="note">用假資料算的，超過 5% 就標紅。</p>
+   <div class="sum" id="sum"></div>
+   <ul class="bars" id="bars" aria-label="各機台不良率"></ul>
+   <ul class="todo" id="todo"></ul>
+   <button type="button" class="btn" id="back">回去看原始紀錄</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="sheet"><div class="wrap get">
+ <div><h2>做好之後，你會拿到</h2><p>不用換系統，也不用學新軟體。從你現在用的 Excel 或表單開始。</p></div>
+ <ul class="list">
+  <li><h3>一個按鈕，跑出你要的那份表</h3><p>格式照你現在交出去的樣子做，看的人不用重新適應。</p></li>
+  <li><h3>漏填和異常會標出來</h3><p>哪一格沒填、哪一台超過標準，它先告訴你，不會默默算錯。</p></li>
+  <li><h3>原始檔不會被動到</h3><p>結果另外存一份。做壞了，可以回到前一版。</p></li>
+  <li><h3>一頁白話說明</h3><p>平常怎麼按、跑不出來先看哪裡、要怎麼先用手做頂著。</p></li>
+ </ul>
+</div></section>
+
+<section class="wrap real">
+ <h2>這幾種表很適合</h2>
+ <p>只要每次的做法差不多，就有機會變成一鍵。</p>
+ <ul class="fit">
+  <li><h3>生產日報</h3><p>每班抄回來的產量、停機、不良，整理成一頁。</p></li>
+  <li><h3>不良統計</h3><p>哪一台、哪個原因最多，每週或每月排出來。</p></li>
+  <li><h3>進出貨和庫存</h3><p>好幾個檔案對在一起，差在哪裡直接列出來。</p></li>
+  <li><h3>每月要交的報告</h3><p>同樣的圖、同樣的格式，換成這個月的數字。</p></li>
+ </ul>
+ <div class="proof">
+  <div><h2>我會拿數字驗收</h2><p>這是我自己做的垃圾車提醒。我拿 16 天、大約 4.3 萬筆公開的車輛位置紀錄回頭算，看照著提醒出門，會有幾次趕不上。</p><p>你的報表也一樣，我會拿以前手做的結果來對，對得起來才算做好。</p></div>
+  <div><ul class="bars" aria-label="趕不上垃圾車的比例"><li class="hot"><span>照公告時間</span><i style="width:100%"></i><b>26.6%</b></li><li><span>照我的提醒</span><i style="width:16.5%"></i><b>4.4%</b></li></ul><p class="note">趕不上垃圾車的比例，越低越好。</p></div>
+ </div>
+</section>
+
+<section class="sheet"><div class="wrap">
+ <h2>怎麼進行</h2>
+ <ol class="steps">
+  <li><h3>先聊 20 分鐘，不收費</h3><p>給我看表的樣子就好，客戶名稱和料號請先遮掉。不適合做的，我會直接跟你說。</p></li>
+  <li><h3>講好範圍再開始</h3><p>一次只做一份表。做到哪裡、怎麼算完成，先寫清楚，你同意了再動工。</p></li>
+  <li><h3>跟手做的對一次</h3><p>用同一天的資料各做一份，結果一樣才交給你。</p></li>
+ </ol>
+</div></section>
+
+<section class="wrap two">
+ <div><h2>費用</h2>
+  <table><tbody>
+   <tr><td>流程健檢<span>線上聊 60 分鐘，給你一頁整理：哪一步最值得先改、大概省多少時間。之後請我做，這筆可以折抵。</span></td><td><span data-price="checkup">2,000 元</span></td></tr>
+   <tr><td>一份報表變一鍵<span>一個流程，含測試和說明。複雜的會先報價。</span></td><td><span data-price="report">8,000 元起</span></td></tr>
+   <tr><td>每月維護<span>格式變了、跑不出來，我來處理。不需要可以不買。</span></td><td><span data-price="maintenance">2,000 元起</span></td></tr>
+  </tbody></table></div>
+ <div><h2>先講清楚的事</h2>
+  <ul class="no"><li>沒有你同意，不會把真實資料放進 AI 服務。</li><li>不會拿你的資料或報表去公開。</li><li>不跟你要密碼，需要登入時由你自己輸入。</li><li>只整理資料和報表，不去控制機台。</li></ul></div>
+</section>
+
+<section class="end" id="report-ask"><div class="wrap">
+ <h2>你每週重複做最多次的，是哪一份表？</h2>
+ <p>我是阿豪，在製造業現場處理異常 13 年，習慣先想好東西壞掉時怎麼辦。</p>
+ <p>私訊跟我說那份表多久做一次、每次要花多久，我先看看能不能做。</p>
+ <a class="btn" href="https://www.instagram.com/hao.smarthome/" rel="noopener">到 Instagram 私訊阿豪</a>
+</div></section>
+</div>
+
+<div id="home">
+<section class="night"><div class="wrap hero">
+ <div>
   <h1>裝修封牆前，<br>先把智慧家電想清楚</h1>
   <p>我線上看你的平面圖，幫你列好該買什麼、大概花多少，還有要跟水電師傅交代的事。你不用懂技術。</p>
-  <p class="price">規劃單一份 1,500 元</p>
-  <a class="btn" href="#ask">問問看我家適不適合</a>
+  <p class="price">規劃單一份 <span data-price="homePlan">1,500 元</span></p>
+  <a class="btn" href="#home-ask">問問看我家適不適合</a>
  </div>
  <div>
   <div class="scenes" role="group" aria-label="切換平面圖情境">
@@ -130,28 +273,37 @@ td span{display:block;color:var(--soft)}
 <section class="wrap two">
  <div><h2>已經住進去了也可以</h2>
   <table><tbody>
-   <tr><td>線上諮詢 30 分鐘<span>只聊天，不含文件。先弄清楚可不可行、從哪裡開始。7 天內改訂規劃單，500 元可以折抵。</span></td><td>500 元</td></tr>
-   <tr><td>設定一個自動化<span>例如出門一鍵全關，設好後一起測試</span></td><td>1,500 元起</td></tr>
-   <tr><td>入門整合<span>把現有設備接在一起，加上三到五個自動化</span></td><td>4,000 元起</td></tr>
+   <tr><td>線上諮詢 30 分鐘<span>只聊天，不含文件。先弄清楚可不可行、從哪裡開始。7 天內改訂規劃單，500 元可以折抵。</span></td><td><span data-price="consult">500 元</span></td></tr>
+   <tr><td>設定一個自動化<span>例如出門一鍵全關，設好後一起測試</span></td><td><span data-price="automation">1,500 元起</span></td></tr>
+   <tr><td>入門整合<span>把現有設備接在一起，加上三到五個自動化</span></td><td><span data-price="integration">4,000 元起</span></td></tr>
   </tbody></table></div>
  <div><h2>我不做的事</h2>
   <ul class="no"><li>不到府施工。配線請找合格的水電師傅。</li><li>不賣設備，所以不會推你買用不到的東西。</li><li>不跟你要密碼，需要登入時由你自己輸入。</li><li>不碰瓦斯和門鎖的自動控制。</li></ul></div>
 </section>
 
-<section class="end" id="ask"><div class="wrap">
+<section class="end" id="home-ask"><div class="wrap">
  <h2>你家最想先解決哪件麻煩事？</h2>
  <p>我是阿豪，在製造業現場處理異常 13 年，習慣先想好東西壞掉時怎麼辦。下班後把自己家改成會自己動的家，也拍成短影片分享。</p>
  <p>如果你是從 PRO360 來的，直接在那邊回我就可以。</p>
  <a class="btn" href="https://www.instagram.com/hao.smarthome/" rel="noopener">到 Instagram 私訊阿豪</a>
 </div></section>
+</div>
+
+<div id="about"><section class="about"><div class="wrap"><div class="about-head">
+<p class="about-kicker">ABOUT｜關於我</p><h1><span class="nb">阿豪｜</span><span class="nb">智慧家庭・</span><span class="nb">懶人自動化</span></h1><p class="about-sub">AI 自動化日記</p>
+<div class="about-copy"><p>我在製造業現場處理異常 13 年，習慣先把問題看清楚，再找一個可靠的做法。</p><p>下班後，我把自己家改成會自己動的家；也用 AI 把重複的事變成一鍵，省下時間去做更重要的事。</p></div></div>
+<div class="about-links"><h2>看更多</h2><a class="about-link primary" href="#" data-link="trash-game" hidden><strong>垃圾車遊戲</strong><span>打開來玩 <b aria-hidden="true">↗</b></span></a><a class="about-link" href="https://www.instagram.com/hao.smarthome/" rel="noopener"><strong>Instagram</strong><span>看日常分享 <b aria-hidden="true">↗</b></span></a></div>
+</div></section></div>
 </main>
-<script src="three.min.js"></script>
-<script src="home3d.js"></script>
 <script>
+const LINKS={trashGame:'#'};
+const PRICE={report:'8,000 元起',checkup:'2,000 元',maintenance:'2,000 元起',homePlan:'1,500 元',consult:'500 元',automation:'1,500 元起',integration:'4,000 元起'};
+document.querySelectorAll('[data-price]').forEach(e=>{if(PRICE[e.dataset.price])e.textContent=PRICE[e.dataset.price];});
+if(LINKS.trashGame!=='#'){const g=document.querySelector('[data-link=trash-game]');g.href=LINKS.trashGame;g.hidden=false;}
 const SAY={wall:'封牆前先確認四個位置：1 開關的中性線、2 窗簾電源、3 浴室感應器電源、4 Wi-Fi 放哪裡。封起來之後很難補。',home:'回到家，門一開，客廳的燈沒亮就自己亮。',sleep:'晚上八點半開始，燈花一個小時慢慢變黃、變暗。',out:'兩個人都出門五分鐘後，除濕機和新風機自己關，不用回頭檢查。'};
 const say=document.getElementById('say'),btns=[...document.querySelectorAll('[data-s]')];
-function show(s){say.textContent=SAY[s];btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));window.home3d?.show(s);}
-let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?0:setInterval(()=>{if(document.hidden)return;const i=btns.findIndex(b=>b.getAttribute('aria-pressed')==='true');show(btns[(i+1)%btns.length].dataset.s);},11000);
+function show(s){say.textContent=SAY[s];btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));window.home3d?.show?.(s);}
+let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?0:setInterval(()=>{if(document.hidden||document.documentElement.dataset.view!=='home')return;const i=btns.findIndex(b=>b.getAttribute('aria-pressed')==='true');show(btns[(i+1)%btns.length].dataset.s);},11000);
 btns.forEach(b=>b.onclick=()=>{clearInterval(auto);say.setAttribute('aria-live','polite');show(b.dataset.s);});show('wall');
 const D=[[0,75,1],[1,74,1],[2,73,1],[3,72,1],[4,71,1],[5,70,1],[7,69,1],[8,68,1],[10,67,1],[10,67,0],[11,67,0],[12,68,0],[13,69,0],[14,70,0],[14,71,0],[15,72,0],[15,73,0],[16,74,0],[17,75,0],[17,76,0],[18,77,0],[19,77,1],[19,78,1],[19,78,1],[21,77,1],[21,76,1],[22,75,1],[22,74,1],[23,73,1],[23,72,1],[24,71,1],[25,70,1],[26,69,1],[27,68,1],[30,67,1],[30,67,0],[30,67,0],[31,68,0],[32,69,0],[33,70,0],[33,71,0],[34,72,0],[35,73,0],[35,74,0],[36,75,0],[37,76,0],[39,77,0],[40,78,0],[41,79,0],[43,80,0],[45,81,0],[48,82,0],[48,81,0],[49,80,0],[49,80,1],[49,80,1],[49,76,1],[50,77,1],[50,76,1],[51,75,1],[51,74,1],[52,73,1],[52,72,1],[52,71,1],[53,70,1],[53,69,1],[54,68,1],[54,67,1],[54,67,0],[54,67,0],[55,66,0],[55,65,0],[57,66,0],[58,67,0],[60,68,0],[60,69,0],[61,71,0],[61,73,0],[62,75,0],[62,76,0],[62,77,0],[63,78,0],[63,79,0],[64,80,0],[65,81,0],[65,82,0],[66,83,0],[67,84,0],[68,85,0],[70,85,1],[70,86,1],[70,86,1],[72,85,1],[72,84,1],[72,83,1],[73,82,1],[74,81,1],[74,80,1],[75,79,1],[76,78,1],[77,77,1],[78,76,1],[79,75,1],[80,74,1],[80,73,1],[81,72,1],[81,70,1],[82,69,1],[82,68,1],[83,67,1],[83,67,0],[83,67,0],[85,68,0],[85,69,0],[86,68,0],[87,67,0],[88,68,0],[88,67,0],[89,68,0],[89,70,0],[90,72,0],[91,73,0],[92,74,0],[95,75,0],[96,76,0],[98,77,0],[102,78,0],[105,79,0],[105,78,0],[111,77,0],[117,76,0],[127,77,0],[128,78,0],[129,79,0],[130,79,1],[130,79,1],[130,77,1],[131,76,1],[131,75,1],[132,74,1],[132,73,1],[133,72,1],[134,71,1],[135,70,1],[135,69,1],[136,68,1],[137,67,1],[137,67,0],[137,67,0],[140,68,0],[140,69,0],[141,70,0],[141,71,0],[142,72,0],[142,73,0],[143,74,0],[144,75,0],[145,76,0],[146,77,0],[147,78,0],[149,79,0],[150,79,1],[150,79,1],[151,78,1],[152,77,1],[152,76,1],[153,75,1],[153,74,1],[154,73,1],[154,72,1],[155,71,1],[155,70,1],[155,69,1],[156,68,1],[157,67,1],[157,67,0],[157,67,0],[159,68,0],[160,69,0],[160,70,0],[161,71,0],[161,72,0],[162,73,0],[163,74,0],[164,75,0],[165,76,0],[165,77,0],[167,78,0],[168,79,0],[170,79,1],[170,80,1],[170,80,1],[171,79,1],[172,78,1],[172,76,1],[173,75,1],[173,74,1],[174,73,1],[174,72,1],[175,71,1],[175,70,1],[176,69,1],[177,68,1],[177,67,1],[177,67,0],[178,67,0],[178,66,0],[179,67,0],[180,68,0],[180,69,0],[181,70,0],[182,71,0],[182,72,0],[183,73,0],[184,74,0],[185,75,0],[185,76,0],[187,77,0],[188,78,0],[189,79,0],[190,79,1],[190,79,1],[192,78,1],[192,77,1],[192,76,1],[193,75,1],[193,74,1],[194,73,1],[194,72,1],[195,71,1],[195,70,1],[196,69,1],[196,68,1],[197,67,1],[197,67,0],[198,67,0],[198,66,0],[200,67,0],[200,68,0],[201,69,0],[202,70,0],[202,71,0],[202,72,0],[203,73,0],[204,74,0],[205,75,0],[206,76,0],[207,77,0],[208,78,0],[210,79,0],[212,80,0],[220,80,1],[220,80,1],[221,79,1],[222,78,1],[222,77,1],[222,76,1],[223,75,1],[224,74,1],[224,73,1],[225,72,1],[225,71,1],[225,70,1],[227,69,1],[227,68,1],[228,67,1],[228,67,0],[228,67,0],[229,66,0],[230,67,0],[230,68,0],[231,69,0],[232,70,0],[232,71,0],[233,72,0],[233,73,0],[234,74,0],[235,75,0],[236,76,0],[237,77,0],[237,78,0],[240,79,0],[241,80,0],[250,80,1],[250,80,1],[250,79,1],[251,78,1],[252,77,1],[252,76,1],[253,75,1],[253,74,1],[254,73,1],[254,72,1],[255,71,1],[255,70,1],[256,69,1],[257,68,1],[257,67,1],[257,67,0],[258,67,0],[259,66,0],[259,67,0],[260,68,0],[260,69,0],[261,70,0],[262,71,0],[262,72,0],[263,73,0],[264,74,0],[265,75,0],[265,76,0],[266,77,0],[267,78,0],[269,79,0],[270,79,1],[270,79,1],[270,80,1],[271,79,1],[272,78,1],[272,77,1],[272,76,1],[273,75,1],[273,74,1],[274,73,1],[274,72,1],[275,71,1],[275,70,1],[275,69,1],[276,68,1],[277,67,1],[277,67,0],[277,67,0],[278,66,0],[279,67,0],[280,68,0],[280,69,0],[281,70,0],[281,71,0],[282,72,0],[282,73,0],[283,74,0],[284,75,0],[285,76,0],[286,77,0],[287,78,0],[289,79,0],[290,79,1],[290,79,1],[292,78,1],[292,77,1],[292,75,1],[293,74,1],[294,73,1],[294,72,1],[295,71,1],[295,70,1],[295,69,1],[296,68,1],[297,67,1],[297,67,0],[298,67,0],[298,66,0],[300,67,0],[300,68,0],[301,69,0],[301,70,0],[302,71,0],[302,72,0],[303,73,0],[304,74,0],[305,75,0],[306,76,0],[307,77,0],[308,78,0],[310,79,0],[312,80,0],[320,80,1],[320,80,1],[321,79,1],[322,78,1],[322,76,1],[323,75,1],[324,73,1],[325,72,1],[325,71,1],[325,70,1],[326,69,1],[327,68,1],[327,67,1],[327,67,0],[328,67,0],[329,66,0],[329,67,0],[330,68,0],[330,69,0],[331,70,0],[332,71,0],[332,72,0],[333,73,0],[334,74,0],[335,75,0],[335,76,0],[336,77,0],[337,78,0],[339,79,0],[340,79,1],[340,79,1],[341,78,1],[342,77,1],[342,76,1],[343,75,1],[343,74,1],[344,72,1],[345,71,1],[345,70,1],[345,69,1],[346,68,1],[347,67,1],[347,67,0],[347,67,0],[348,66,0],[348,67,0],[349,68,0],[350,69,0],[350,70,0],[351,71,0],[352,72,0],[352,73,0],[353,74,0],[354,75,0],[355,76,0],[356,77,0],[357,78,0],[359,79,0],[360,79,1],[360,79,1],[361,78,1],[362,77,1],[362,75,1],[363,74,1],[364,72,1],[365,71,1],[365,70,1],[365,69,1],[366,68,1],[367,67,1],[367,67,0],[367,67,0],[368,66,0],[369,67,0],[370,68,0],[370,69,0],[371,70,0],[372,71,0],[372,72,0],[373,73,0],[374,74,0],[374,75,0],[375,76,0],[377,77,0],[378,78,0],[379,79,0],[380,79,1],[380,79,1],[381,78,1],[382,77,1],[382,75,1],[383,73,1],[384,72,1],[385,71,1],[385,70,1],[385,69,1],[386,68,1],[387,67,1],[387,67,0],[387,67,0],[389,68,0],[390,69,0],[390,70,0],[391,71,0],[392,72,0],[392,73,0],[393,74,0],[394,75,0],[395,76,0],[396,77,0],[398,78,0],[399,79,0],[400,79,1],[400,79,1],[401,78,1],[402,77,1],[402,76,1],[403,75,1],[403,74,1],[404,73,1],[404,72,1],[405,71,1],[405,70,1],[405,69,1],[406,68,1],[407,67,1],[407,67,0],[407,67,0],[407,66,0],[408,67,0],[409,68,0],[410,69,0],[410,70,0],[411,71,0],[412,72,0],[412,73,0],[413,74,0],[414,75,0],[415,76,0],[415,77,0],[417,78,0],[418,79,0],[420,79,1],[420,79,1],[420,80,1],[421,79,1],[421,78,1],[422,77,1],[422,76,1],[423,75,1],[423,74,1],[424,72,1],[424,71,1],[425,70,1],[425,69,1],[426,68,1],[427,67,1],[427,67,0],[427,67,0],[428,66,0],[429,67,0],[430,68,0],[430,69,0],[431,70,0],[431,71,0],[432,72,0],[432,73,0],[433,74,0],[434,75,0],[435,76,0],[436,77,0],[437,78,0],[439,79,0],[440,79,1],[440,79,1],[441,78,1],[442,77,1],[442,76,1],[443,75,1],[443,74,1],[444,73,1],[444,71,1],[445,70,1],[445,69,1],[446,68,1],[447,67,1],[447,67,0],[447,67,0],[448,66,0],[448,67,0],[449,68,0],[450,69,0],[450,70,0],[451,71,0],[452,72,0],[452,73,0],[453,74,0],[454,75,0],[455,76,0],[455,77,0],[457,78,0],[459,79,0],[460,79,1],[460,79,1],[461,78,1],[462,76,1],[462,75,1],[463,74,1],[463,73,1],[464,72,1],[464,71,1],[465,70,1],[465,69,1],[466,68,1],[467,67,1],[467,67,0],[467,67,0],[468,66,0],[469,67,0],[470,68,0],[470,69,0],[471,70,0],[472,71,0],[472,72,0],[473,73,0],[474,74,0],[475,75,0],[475,76,0],[477,77,0],[478,78,0],[479,79,0],[480,79,1],[480,79,1],[481,78,1],[482,77,1],[482,76,1],[483,75,1],[483,74,1],[484,73,1],[484,71,1],[485,70,1],[485,69,1],[486,68,1],[487,67,1],[487,67,0],[487,67,0],[488,66,0],[489,67,0],[490,68,0],[490,69,0],[491,70,0],[491,71,0],[492,72,0],[492,73,0],[493,74,0],[494,75,0],[495,76,0],[496,77,0],[497,78,0],[499,79,0],[500,79,1],[500,79,1],[501,78,1],[502,77,1],[502,76,1],[503,75,1],[503,74,1],[504,72,1],[504,71,1],[505,70,1],[505,69,1],[506,68,1],[507,67,1],[507,67,0],[508,67,0],[508,66,0],[510,67,0],[510,68,0],[511,69,0],[511,70,0],[512,71,0],[513,72,0],[513,73,0],[514,74,0],[515,75,0],[516,76,0],[517,77,0],[519,78,0],[520,79,0],[523,80,0],[530,80,1],[530,80,1],[531,79,1],[532,78,1],[532,76,1],[533,74,1],[534,73,1],[534,72,1],[535,71,1],[535,70,1],[536,69,1],[537,68,1],[537,67,1],[537,67,0],[538,67,0],[538,66,0]];
 const X=m=>50+m/540*940,Y=h=>250-(h-64)/(88-64)*220;let o='';
@@ -160,5 +312,41 @@ for(let i=0;i<D.length-1;i++)if(D[i][2]){let j=i;while(j<D.length-1&&D[j][2])j++
 o+=`<path d="M${D.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#17343b" stroke-width="3" stroke-linejoin="round"/>`;
 [['晚上 9 點',0,'start'],['半夜 1 點半',270,'middle'],['早上 6 點',540,'end']].forEach(t=>o+=`<text x="${X(t[1])}" y="285" text-anchor="${t[2]}">${t[0]}</text>`);
 document.getElementById('chart').innerHTML=o;
+
+let loaded=false;
+const add=(src,next)=>{const e=document.createElement('script');e.src=src;e.onload=next;document.body.append(e);};
+function load3d(){if(loaded)return;loaded=true;add('three.min.js',()=>add('home3d.js',()=>window.home3d?.show?.(btns.find(b=>b.getAttribute('aria-pressed')==='true').dataset.s)));}
+function route(jump){
+ const v=pickView();document.documentElement.dataset.view=v;
+ document.querySelectorAll('.top a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='home')load3d();
+ if(jump){const t=document.getElementById(location.hash.slice(1));if(/-ask$/.test(location.hash))t?.scrollIntoView();else scrollTo({top:0,behavior:'instant'});}
+}
+addEventListener('hashchange',()=>route(true));route(/-ask$/.test(location.hash));
+
+const $=id=>document.getElementById(id),LIMIT=5;
+[...$('rows').rows].forEach(r=>[2,3].forEach(i=>{
+ const c=r.cells[i],n=document.createElement('input');n.inputMode='numeric';n.maxLength=5;n.value=c.textContent;
+ n.setAttribute('aria-label',`${r.cells[0].textContent} ${r.cells[1].textContent} ${i===2?'產量':'不良'}`);
+ n.classList.toggle('miss',!n.value);n.oninput=()=>n.classList.toggle('miss',num(n.value)===null);c.replaceChildren(n);}));
+function num(v){v=v.normalize('NFKC').trim();return /^\d+$/.test(v)?+v:null;}
+function report(){
+ const m={},why={},todo=[];let out=0,bad=0;
+ for(const r of $('rows').rows){
+  const [t,name]=[0,1].map(i=>r.cells[i].textContent),id=name.match(/\d+/)[0],o=num(r.cells[2].firstChild.value),b=num(r.cells[3].firstChild.value);
+  m[id]??={o:0,b:0,why:{}};
+  const miss=o===null?'產量':b===null?'不良數':'';
+  if(miss){todo.push(`${id} 號機 ${t} 的${miss}沒填好，這筆先不算，請補上。`);continue;}
+  if(b>o){todo.push(`${id} 號機 ${t} 的不良比產量還多，這筆先不算，請再確認。`);continue;}
+  m[id].o+=o;m[id].b+=b;out+=o;bad+=b;const w=r.cells[4].textContent;m[id].why[w]=(m[id].why[w]||0)+b;
+ }
+ const list=Object.entries(m).map(([id,x])=>({id,...x,r:x.o?x.b/x.o*100:null})),max=Math.max(LIMIT*2,...list.map(x=>x.r||0));
+ const hot=list.filter(x=>x.r>LIMIT).map(x=>{const [w,n]=Object.entries(x.why).sort((a,b)=>b[1]-a[1])[0];return `${x.id} 號機不良率 ${x.r.toFixed(1)}%，超過 ${LIMIT}%。最多的是${w}，${n} 件。`;});
+ $('sum').innerHTML=[['總產量',out.toLocaleString()],['不良',bad.toLocaleString()],['不良率',out?(bad/out*100).toFixed(1)+'%':'沒有資料']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+ $('bars').innerHTML=list.map(x=>`<li class="${x.r>LIMIT?'hot':''}"><span>${x.id} 號機</span><i style="width:${(x.r||0)/max*100}%"></i><b>${x.r===null?'缺資料':x.r.toFixed(1)+'%'}</b></li>`).join('');
+ $('todo').innerHTML=[...hot,...todo].map(x=>`<li>${x}</li>`).join('')||'<li>今天沒有需要處理的異常。</li>';
+}
+$('make').onclick=()=>{report();$('demo').classList.add('done');$('outT').focus({preventScroll:true});};
+$('back').onclick=()=>{$('demo').classList.remove('done');$('make').focus({preventScroll:true});};
 </script>
 </body></html>
